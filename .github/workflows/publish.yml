@@ -215,3 +215,29 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  graph-skipped:
+    runs-on: ubuntu-latest
+    if: false
+    steps:
+      - run: echo never
+
+  graph-build:
+    needs: graph-skipped
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo build
+
+  graph-implicit:
+    needs: graph-build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo implicit
+
+  graph-explicit:
+    needs: graph-build
+    if: always() && needs.graph-build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo explicit
